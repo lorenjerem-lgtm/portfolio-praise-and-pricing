@@ -23,7 +23,7 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const nav = [["tentang", "Tentang"], ["layanan", "Layanan"], ["portofolio", "Portofolio"], ["pricelist", "Pricelist"], ["keunggulan", "Keunggulan"], ["testimoni", "Testimoni"], ["kontak", "Kontak"]];
+const nav = [["tentang", "Tentang"], ["layanan", "Layanan"], ["portofolio", "Portofolio"], ["pricelist", "Pricelist"], ["keunggulan", "Keunggulan"], ["kontak", "Kontak"]];
 
 function H({ children, big }: { children: React.ReactNode; big?: boolean }) {
   return <div className="sec-head"><h2 className={`uppercase ${big ? "text-2xl md:text-3xl" : "text-xl md:text-2xl"} font-normal`}>{children}</h2></div>;
@@ -56,11 +56,6 @@ const portfolio = [
   ["Konveyor Belt Mini", "Render Visualize · 4K", "HD"],
   ["Jig & Fixture Las", "Desain 3D + drawing", "3D"],
   ["Pompa Sentrifugal", "Simulasi gerak · 60 detik", "SIM"],
-];
-const testimonials = [
-  ["Rizky A.", "Mahasiswa Teknik Mesin", "Gambar 2D untuk tugas akhir saya rapi banget dan sesuai standar. Revisinya juga cepat ditanggapi."],
-  ["CV Maju Teknik", "Workshop fabrikasi", "Animasi cara kerja mesinnya sangat membantu presentasi ke klien. Hasil detail dan tepat waktu."],
-  ["Dimas P.", "Product designer", "Model 3D-nya presisi, langsung bisa dipakai untuk produksi. Harga sangat masuk akal."],
 ];
 const durations = [[10, 20000], [30, 50000], [60, 100000]] as const;
 const grades = [["Standard", 1], ["Medium", 2], ["Detail", 3]] as const;
@@ -182,16 +177,6 @@ function Index() {
           <H>Keunggulan</H>
           <div className="grid gap-8 md:grid-cols-2">{[["Presisi tinggi", "Setiap gambar dikerjakan dengan ketelitian dimensi dan toleransi sesuai kebutuhan produksi."], ["Pengerjaan cepat", "Setiap proyek selesai tepat waktu tanpa mengorbankan kualitas hasil."], ["SolidWorks expert", "Dikerjakan langsung oleh praktisi berpengalaman yang menguasai SolidWorks secara mendalam."], ["Revisi terbuka", "Ruang diskusi dan revisi tersedia hingga hasil sesuai kebutuhan dan ekspektasi Anda."]].map(([t, d]) => (
             <div key={t}><h4 className="mb-1 text-lg uppercase">{t}</h4><p className="text-muted-foreground">{d}</p></div>
-          ))}</div>
-        </section>
-
-        <section id="testimoni" className="pt-20 md:pt-28">
-          <H>Testimoni</H>
-          <div className="grid gap-6 md:grid-cols-3">{testimonials.map(([n, r, q]) => (
-            <figure key={n} className="border-l-[1.5px] border-foreground pl-5">
-              <blockquote className="font-display text-lg leading-snug">“{q}”</blockquote>
-              <figcaption className="mt-4 text-sm"><b className="font-medium">{n}</b><span className="block text-muted-foreground">{r}</span></figcaption>
-            </figure>
           ))}</div>
         </section>
 
